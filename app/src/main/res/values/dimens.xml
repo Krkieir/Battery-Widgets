@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="one_dp">1.0dp</dimen>
+    <dimen name="one_sp">1.0sp</dimen>
+    <dimen name="widget_square_height">180.0dp</dimen>
+</resources>

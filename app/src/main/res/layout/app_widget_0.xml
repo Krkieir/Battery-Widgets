@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:theme="@style/Theme.BatteryWidget.AppWidgetContainer" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@+id/imv_background_full" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/progress_background_full" />
+    <FrameLayout android:id="@+id/imv_progress_full" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ImageView android:layout_gravity="bottom" android:id="@+id/imv_progress_percentage" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:src="@drawable/progress_percentage_50" android:scaleType="fitXY" />
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:weightSum="2.0">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <FrameLayout android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <ImageView android:layout_gravity="center" android:id="@+id/imv_device_background" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="8.0dp" android:src="@drawable/circle_background" android:scaleType="centerInside" />
+                <ImageView android:layout_gravity="center" android:id="@+id/imv_device_foreground" android:padding="4.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="8.0dp" android:src="@drawable/ic_phone_2" android:scaleType="fitCenter" />
+            </FrameLayout>
+        </FrameLayout>
+        <LinearLayout android:gravity="bottom" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dp">
+            <TextView android:textSize="34.0sp" android:textColor="@color/light_blue_900" android:gravity="bottom" android:id="@+id/txv_battery_percentage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:fontFamily="@font/inter_medium" android:letterSpacing="-0.05" />
+            <TextView android:textSize="28.0sp" android:id="@+id/txv_second_percentage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="%" android:fontFamily="@font/inter_medium" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

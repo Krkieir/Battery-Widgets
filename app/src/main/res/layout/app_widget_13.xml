@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:theme="@style/Theme.BatteryWidget.AppWidgetContainer" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_gravity="center_vertical" android:id="@+id/imv_container" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="9.0dp">
+        <FrameLayout android:id="@+id/frame_touch_0" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_weight="1.0" />
+        <FrameLayout android:id="@+id/frame_touch_1" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_weight="1.0" />
+        <FrameLayout android:id="@+id/frame_touch_2" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_weight="1.0" />
+        <FrameLayout android:id="@+id/frame_touch_3" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_weight="1.0" />
+    </LinearLayout>
+</FrameLayout>

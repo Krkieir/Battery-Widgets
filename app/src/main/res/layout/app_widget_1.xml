@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:theme="@style/Theme.BatteryWidget.AppWidgetContainer" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@+id/imv_background_full" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/progress_background_full" android:scaleType="center" />
+    <FrameLayout android:id="@+id/imv_progress_full" android:layout_width="match_parent" android:layout_height="match_parent" />
+</FrameLayout>
