@@ -264,9 +264,9 @@ fun CustomizeWidgetColorScreen(
     if (showFontDialog) {
         AlertDialog(
             onDismissRequest = { showFontDialog = false },
-            title = { Text("Choose Font") },
+            title = { Text("Choose Font (${DeviceConstants.FONTS.size})") },
             text = {
-                LazyColumn(modifier = Modifier.height(320.dp)) {
+                LazyColumn(modifier = Modifier.heightIn(max = 440.dp)) {
                     items(DeviceConstants.FONTS.size) { idx ->
                         val option = DeviceConstants.FONTS[idx]
                         val selected = idx == config.fontIndex
