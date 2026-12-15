@@ -35,11 +35,20 @@ interface WidgetConfigDao {
 
 @Dao
 interface DeviceDao {
-    @Query("SELECT * FROM bluetooth_devices ORDER BY isPinned DESC, deviceType DESC, isConnected DESC, sortOrder ASC, name ASC")
+    @Query("SELECT * FROM bluetooth_devices WHERE isHidden = 0 ORDER BY isPinned DESC, deviceType DESC, isConnected DESC, sortOrder ASC, name ASC")
     fun observeAll(): Flow<List<MyBluetoothDevice>>
 
-    @Query("SELECT * FROM bluetooth_devices ORDER BY isPinned DESC, deviceType DESC, isConnected DESC, sortOrder ASC, name ASC")
+    @Query("SELECT * FROM bluetooth_devices WHERE isHidden = 0 ORDER BY isPinned DESC, deviceType DESC, isConnected DESC, sortOrder ASC, name ASC")
     suspend fun getAll(): List<MyBluetoothDevice>
+
+    @Query("SELECT * FROM bluetooth_devices")
+    suspend fun getAllIncludingHidden(): List<MyBluetoothDevice>
+
+    @Query("SELECT COUNT(*) FROM bluetooth_devices WHERE isHidden = 1")
+    fun observeHiddenCount(): Flow<Int>
+
+    @Query("UPDATE bluetooth_devices SET isHidden = 0 WHERE isHidden = 1")
+    suspend fun unhideAll()
 
     @Query("SELECT * FROM bluetooth_devices WHERE address = :address")
     suspend fun getByAddress(address: String): MyBluetoothDevice?

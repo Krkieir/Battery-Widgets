@@ -1,5 +1,6 @@
 package com.batterywidget.clone.model
 
+import android.bluetooth.BluetoothClass
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.batterywidget.clone.R
@@ -169,7 +170,11 @@ object DeviceConstants {
             ?: R.drawable.ic_baseline_bluetooth_searching_24
     }
 
-    fun detectIconName(deviceName: String, address: String): String {
+    fun detectIconName(
+        deviceName: String,
+        address: String,
+        btClass: BluetoothClass? = null
+    ): String {
         return when (address) {
             PHONE_ID -> "ic_phone"
             STORAGE_ID -> "ic_storage"
@@ -177,23 +182,109 @@ object DeviceConstants {
             else -> {
                 val lower = deviceName.lowercase()
                 when {
-                    lower.contains("airpods pro") -> "ic_airpods_pro"
-                    lower.contains("airpods max") -> "ic_airpods_max"
-                    lower.contains("airpods") -> "ic_airpods"
-                    lower.contains("buds") || lower.contains("ear") || lower.contains("pod") -> "ic_earbuds"
-                    lower.contains("headphone") || lower.contains("wh-") || lower.contains("qc") || lower.contains("beats") -> "ic_headphones"
-                    lower.contains("watch") || lower.contains("band") || lower.contains("fit") || lower.contains("mi ") -> "ic_watch"
-                    lower.contains("speaker") || lower.contains("jbl") || lower.contains("bose") || lower.contains("boom") -> "ic_speaker"
-                    lower.contains("car") || lower.contains("auto") || lower.contains("bmw") || lower.contains("audi") || lower.contains("toyota") -> "ic_car"
-                    lower.contains("keyboard") -> "ic_keyboard"
-                    lower.contains("mouse") -> "ic_mouse"
-                    lower.contains("controller") || lower.contains("xbox") || lower.contains("dualsense") || lower.contains("gamepad") -> "ic_gamepad"
-                    lower.contains("pencil") || lower.contains("stylus") || lower.contains("pen") -> "ic_stylus"
-                    lower.contains("ring") -> "ic_ring"
-                    lower.contains("tv") -> "ic_tv"
-                    lower.contains("mac") || lower.contains("laptop") || lower.contains("pc") -> "ic_laptop"
-                    else -> "ic_bluetooth_device"
+                    lower.contains("airpods max") || lower.contains("headphone") ||
+                        lower.contains("overhead") || lower.contains("wh-") ||
+                        lower.contains("qc") || lower.contains("marshall") ||
+                        lower.contains("sennheiser") || lower.contains("beats") ||
+                        lower.contains("наушник") -> "ic_overhead_0"
+
+                    lower.contains("airpods pro") -> "ic_earbuds_1"
+                    lower.contains("airpods") -> "ic_earbuds_0"
+                    lower.contains("buds") || lower.contains("ear") ||
+                        lower.contains("pod") || lower.contains("tws") ||
+                        lower.contains("wf-") || lower.contains("freebuds") ||
+                        lower.contains("вкладыш") -> "ic_earbuds_2"
+
+                    lower.contains("band") || lower.contains("fit") ||
+                        lower.contains("mi band") || lower.contains("браслет") -> "ic_smartband_0"
+
+                    lower.contains("watch") || lower.contains("garmin") ||
+                        lower.contains("amazfit") || lower.contains("часы") -> "ic_smartwatch_0"
+
+                    lower.contains("speaker") || lower.contains("jbl") ||
+                        lower.contains("bose") || lower.contains("boom") ||
+                        lower.contains("soundbar") || lower.contains("колонка") -> "ic_speaker_0"
+
+                    lower.contains("car") || lower.contains("auto") ||
+                        lower.contains("bmw") || lower.contains("audi") ||
+                        lower.contains("toyota") || lower.contains("kia") ||
+                        lower.contains("hyundai") || lower.contains("mercedes") ||
+                        lower.contains("авто") -> "ic_car_0"
+
+                    lower.contains("bike") || lower.contains("scooter") ||
+                        lower.contains("вело") || lower.contains("самокат") -> "ic_bike_0"
+
+                    lower.contains("keyboard") || lower.contains("keychron") ||
+                        lower.contains("клавиатур") -> "ic_keyboard_0"
+
+                    lower.contains("mouse") || lower.contains("мышь") -> "ic_mouse_0"
+
+                    lower.contains("controller") || lower.contains("xbox") ||
+                        lower.contains("dualsense") || lower.contains("dualshock") ||
+                        lower.contains("gamepad") || lower.contains("joystick") ||
+                        lower.contains("геймпад") -> "ic_joystick_0"
+
+                    lower.contains("pencil") || lower.contains("stylus") ||
+                        lower.contains("s pen") || lower.contains("pen") ||
+                        lower.contains("стилус") -> "ic_pen_0"
+
+                    lower.contains("ring") || lower.contains("oura") ||
+                        lower.contains("кольцо") -> "ic_ring_0"
+
+                    lower.contains("glass") || lower.contains("ray-ban") ||
+                        lower.contains("очки") -> "ic_glasses_0"
+
+                    lower.contains("tv") || lower.contains("телевизор") -> "ic_tv_0"
+
+                    lower.contains("ipad") || lower.contains("tablet") ||
+                        lower.contains("pad") || lower.contains("tab") ||
+                        lower.contains("планшет") -> "ic_tablet_0"
+
+                    lower.contains("mac") || lower.contains("laptop") ||
+                        lower.contains("thinkpad") || lower.contains("book") ||
+                        lower.contains("ноутбук") -> "ic_laptop_0"
+
+                    lower.contains("pc") || lower.contains("desktop") -> "ic_pc_0"
+
+                    lower.contains("phone") || lower.contains("iphone") ||
+                        lower.contains("galaxy s") || lower.contains("pixel") ||
+                        lower.contains("телефон") -> "ic_phone_0"
+
+                    else -> detectIconFromBluetoothClass(btClass)
                 }
+            }
+        }
+    }
+
+    private fun detectIconFromBluetoothClass(btClass: BluetoothClass?): String {
+        if (btClass == null) return "ic_bluetooth_device"
+        return when (btClass.deviceClass) {
+            BluetoothClass.Device.AUDIO_VIDEO_HEADPHONES -> "ic_overhead_0"
+            BluetoothClass.Device.AUDIO_VIDEO_WEARABLE_HEADSET -> "ic_earbuds_0"
+            BluetoothClass.Device.AUDIO_VIDEO_LOUDSPEAKER,
+            BluetoothClass.Device.AUDIO_VIDEO_PORTABLE_AUDIO,
+            BluetoothClass.Device.AUDIO_VIDEO_HIFI_AUDIO -> "ic_speaker_0"
+            BluetoothClass.Device.AUDIO_VIDEO_CAR_AUDIO -> "ic_car_0"
+            BluetoothClass.Device.AUDIO_VIDEO_VIDEO_DISPLAY_AND_LOUDSPEAKER -> "ic_tv_0"
+            BluetoothClass.Device.WEARABLE_WRIST_WATCH -> "ic_smartwatch_0"
+            BluetoothClass.Device.WEARABLE_GLASSES -> "ic_glasses_0"
+            BluetoothClass.Device.COMPUTER_LAPTOP -> "ic_laptop_0"
+            BluetoothClass.Device.COMPUTER_HANDHELD_PC_PDA,
+            BluetoothClass.Device.COMPUTER_PALM_SIZE_PC_PDA -> "ic_tablet_0"
+            else -> when (btClass.majorDeviceClass) {
+                BluetoothClass.Device.Major.AUDIO_VIDEO -> "ic_earbuds_0"
+                BluetoothClass.Device.Major.WEARABLE -> "ic_smartwatch_0"
+                BluetoothClass.Device.Major.COMPUTER -> "ic_laptop_0"
+                BluetoothClass.Device.Major.PHONE -> "ic_phone_0"
+                BluetoothClass.Device.Major.PERIPHERAL -> {
+                    val minor = btClass.deviceClass and 0x00FC
+                    when {
+                        (minor and 0x40) != 0 -> "ic_keyboard_0"
+                        (minor and 0x80) != 0 -> "ic_mouse_0"
+                        else -> "ic_joystick_0"
+                    }
+                }
+                else -> "ic_bluetooth_device"
             }
         }
     }

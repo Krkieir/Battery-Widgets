@@ -20,7 +20,11 @@ import com.batterywidget.clone.model.MyBluetoothDevice
 @Composable
 fun DevicesScreen(
     devices: List<MyBluetoothDevice>,
+    hiddenCount: Int,
     onDeviceClick: (MyBluetoothDevice) -> Unit,
+    onDeleteDevice: (MyBluetoothDevice) -> Unit,
+    onRestoreHidden: () -> Unit,
+    onAutoAssignIcons: () -> Unit,
     onRefresh: () -> Unit
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -73,8 +77,13 @@ fun DevicesScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text("Connected & Paired Devices", style = MaterialTheme.typography.titleMedium)
-                IconButton(onClick = onRefresh) {
-                    Icon(Icons.Rounded.Refresh, contentDescription = "Refresh")
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = onAutoAssignIcons) {
+                        Icon(Icons.Rounded.AutoAwesome, contentDescription = "Auto-assign icons")
+                    }
+                    IconButton(onClick = onRefresh) {
+                        Icon(Icons.Rounded.Refresh, contentDescription = "Refresh")
+                    }
                 }
             }
         }
@@ -134,7 +143,31 @@ fun DevicesScreen(
                         }
                     )
                     Spacer(Modifier.width(8.dp))
+                    IconButton(
+                        onClick = { onDeleteDevice(dev) },
+                        modifier = Modifier.size(32.dp)
+                    ) {
+                        Icon(
+                            Icons.Rounded.DeleteOutline,
+                            contentDescription = "Delete Device",
+                            tint = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
                     Icon(Icons.Rounded.ChevronRight, contentDescription = null)
+                }
+            }
+        }
+
+        if (hiddenCount > 0) {
+            item {
+                OutlinedButton(
+                    onClick = onRestoreHidden,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(Icons.Rounded.Restore, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("Restore deleted devices ($hiddenCount)")
                 }
             }
         }

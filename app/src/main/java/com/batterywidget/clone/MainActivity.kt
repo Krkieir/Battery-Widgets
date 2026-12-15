@@ -81,6 +81,7 @@ fun BatteryWidgetApp(viewModel: MainViewModel) {
     val navController = rememberNavController()
     val widgets by viewModel.widgets.collectAsState()
     val devices by viewModel.devices.collectAsState()
+    val hiddenCount by viewModel.hiddenDevicesCount.collectAsState()
     var editingWidgetId by remember { mutableIntStateOf(0) }
     var editingDeviceAddress by remember { mutableStateOf("") }
 
@@ -145,10 +146,14 @@ fun BatteryWidgetApp(viewModel: MainViewModel) {
             composable("devices") {
                 DevicesScreen(
                     devices = devices,
+                    hiddenCount = hiddenCount,
                     onDeviceClick = { dev ->
                         editingDeviceAddress = dev.address
                         navController.navigate("customize_device")
                     },
+                    onDeleteDevice = { dev -> viewModel.deleteDevice(dev) },
+                    onRestoreHidden = { viewModel.restoreHiddenDevices() },
+                    onAutoAssignIcons = { viewModel.autoAssignIcons() },
                     onRefresh = { viewModel.refreshTelemetry() }
                 )
             }

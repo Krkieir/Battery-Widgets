@@ -22,7 +22,7 @@ object TelemetryCollector {
 
     suspend fun collectAll(context: Context): List<MyBluetoothDevice> {
         val db = AppDatabase.getInstance(context)
-        val existingMap = db.deviceDao().getAll().associateBy { it.address }
+        val existingMap = db.deviceDao().getAllIncludingHidden().associateBy { it.address }
         val result = mutableListOf<MyBluetoothDevice>()
 
         // 1. Phone Battery
@@ -38,7 +38,7 @@ object TelemetryCollector {
         result.addAll(collectBluetooth(context, existingMap))
 
         db.deviceDao().upsertAll(result)
-        return result
+        return result.filter { !it.isHidden }
     }
 
     private fun collectPhone(context: Context, existing: MyBluetoothDevice?): MyBluetoothDevice {
@@ -126,14 +126,19 @@ object TelemetryCollector {
             val battery = getBluetoothBatteryLevel(device)
             val connected = isBluetoothConnected(device) || battery >= 0
             val existing = existingMap[addr]
+            val detectedIcon = DeviceConstants.detectIconName(name, addr, device.bluetoothClass)
+            val validIcon = existing?.iconResName?.takeIf { key ->
+                key != "ic_bluetooth_device" && DeviceConstants.DEVICE_ICONS.any { it.first == key }
+            } ?: detectedIcon
 
             (existing ?: MyBluetoothDevice(
                 address = addr,
                 name = name,
-                iconResName = DeviceConstants.detectIconName(name, addr),
+                iconResName = detectedIcon,
                 deviceType = 0
             )).copy(
                 name = name,
+                iconResName = validIcon,
                 batteryLevel = if (battery >= 0) battery else (existing?.batteryLevel ?: -1),
                 isConnected = connected,
                 lastUpdated = System.currentTimeMillis()
